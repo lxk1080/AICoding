@@ -141,14 +141,24 @@ Codex 的 5.6 模型有三个版本：Luna、Terra、Sol，可以简单理解为
 Codex 内部默认有两种连接模式，websocket 和 https，默认情况下是使用 websocket 连接，
 在 Codex 内部会先尝试连接 websocket，5 次之后仍未连接上，将会降级为 https 的连接模式
 
-众所周知，chatGPT 使用是需要翻墙的，也就是说必须启动你的 VPN 工具才能连接上 Codex，
-如果你正在使用 Clash 作为代理工具，**请开启 TUN 模式**，否则连接 Codex 的流量将无法被 Clash 捕获
+首先，科学上网工具内，规则是必须要配置的，例如：`DOMAIN-SUFFIX,xxxxxx.com,GROUP`
 
-TUN 可以理解为：在 Windows 里创建一块“虚拟网卡”，让系统的大部分网络流量都先经过它，强制的
+Codex 默认会直连，需要让其流量走科学上网工具，两个办法：
+
+① 把 Codex 的流量交给系统代理，打开 `~/.codex/config.toml` 文件，添加：
+
+```toml
+[features]
+respect_system_proxy = true
+```
+
+② 不用修改 toml 文件，直接开启 TUN 模式，让所有流量被科学上网工具捕获
+
+TUN 可以理解为：在 Windows 里创建一块虚拟网卡，让系统的大部分网络流量都先经过它，强制的
 
 系统代理和 TUN 的区别？
 
-- 系统代理：应用自愿把 HTTP/HTTPS 请求交给 Clash
+- 系统代理：应用自愿把 HTTP/HTTPS 请求交给科学上网工具
     - 例如：Chrome、Windows 自带的部分联网组件、PowerShell 的部分网络命令、微信、QQ、Telegram 等部分桌面应用，但具体版本行为可能不同
 - TUN：在网络层接管流量，不依赖应用是否愿意
     - 例如：自己直接创建 TCP/UDP 连接的软件、部分命令行程序、Windows 服务、Windows 计划任务启动的后台进程、游戏和游戏启动器、Docker、WSL、虚拟机
